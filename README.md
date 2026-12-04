@@ -50,7 +50,7 @@ Browse the library by language with `curl -s "https://tts.us.assemblyai.com/v1/v
 ### 4. Call it from a phone, or a Daily room
 
 - **Daily:** add `DAILY_API_KEY` to `.env.local` and run `uv run src/bot.py -t daily`.
-- **Phone:** point a Twilio number's [Media Streams](https://docs.pipecat.ai/pipecat/telephony/twilio-websockets) at the bot and run `uv run src/bot.py -t twilio -x <your public host>`.
+- **Phone:** point a Twilio number's [Media Streams](https://docs.pipecat.ai/pipecat/telephony/twilio-websockets) at the bot set `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` in `.env.local`, and run `uv run src/bot.py -t twilio -x <your public host>`. Pipecat needs the Twilio keys to hang up when the agent ends the call.
 
 ## Build your agent
 
