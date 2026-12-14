@@ -43,9 +43,9 @@ tts = AssemblyAITTSService(
 )
 ```
 
-The voice must speak the language. The eleven featured voices (`aai-jane`, `aai-michael` and the rest) speak all six; every other library voice, and every cloned voice, speaks only the language it was recorded in. The default voice, Kyla, speaks only English, so change `TTS_VOICE` too. To find voices recorded in a language, see the [tts-voice skill](../tts-voice/SKILL.md) (`&language=spanish`).
+Any voice recorded in one of the six speaks all six, but sounds best in its own. The agent's default voice, Montgomery, was recorded in English, so you can keep `TTS_VOICE`; for the best results, switch it to a voice recorded in the agent's language, such as `aai-antonioluis` for Spanish. To find voices recorded in a language, see the [tts-voice skill](../tts-voice/SKILL.md) (`&language=spanish`).
 
-With a single-language library or cloned voice, leave `language` out: the voice's own language is used.
+Leave `language` out and the voice's own language is used; set it whenever the replies are in another language, since the TTS doesn't detect it.
 
 ## 3. The words
 
@@ -55,7 +55,7 @@ With a single-language library or cloned voice, leave `language` out: the voice'
 
 ## Mixed-language calls
 
-AssemblyAI-STT-3.7-Realtime-Agent follows a user who switches languages mid-call. The TTS speaks one language per session, so for an agent that replies in the user's language, prefer a featured voice and tell the user that the reply language is fixed per call unless they want to build switching.
+AssemblyAI-STT-3.7-Realtime-Agent follows a user who switches languages mid-call. The TTS speaks one language per session, so for an agent that replies in the user's language, prefer a voice recorded in the main language and tell the user that the reply language is fixed per call unless they want to build switching.
 
 ## Check it
 

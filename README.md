@@ -41,7 +41,7 @@ Open http://localhost:7860/client, allow the microphone and press Connect. Wear 
 export ASSEMBLYAI_API_KEY=<your key>
 curl -sS https://tts.us.assemblyai.com/v1/speech \
   -H "Authorization: $ASSEMBLYAI_API_KEY" -H "Content-Type: application/json" \
-  -d '{"text": "Hi, I am Kyla. How can I help?", "voice_id": "37e65973-9d96-5aab-adcd-01bf56ab5af9", "container": "wav"}' \
+  -d '{"text": "Hi, I am Montgomery. How can I help?", "voice_id": "aai-montgomery", "container": "wav"}' \
   -o voice.wav && afplay voice.wav
 ```
 
@@ -58,7 +58,7 @@ Open the repo in Claude Code, Cursor or Codex and describe the agent you want. [
 
 | Building block | Default | Skill |
 |---|---|---|
-| Voice | Kyla | [tts-voice](skills/tts-voice/SKILL.md) |
+| Voice | Montgomery | [tts-voice](skills/tts-voice/SKILL.md) |
 | Turn detection | `balanced` | [turn-detection](skills/turn-detection/SKILL.md) |
 | Speech threshold and interruptions | `0.2` | [interruptions-and-vad](skills/interruptions-and-vad/SKILL.md) |
 | Noise suppression | Off | [voice-focus](skills/voice-focus/SKILL.md) |

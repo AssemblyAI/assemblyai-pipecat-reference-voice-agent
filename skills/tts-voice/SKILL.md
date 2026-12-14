@@ -8,8 +8,8 @@ description: Choose the agent's AssemblyAI text-to-speech voice, find and previe
 The agent speaks with Pipecat's `AssemblyAITTSService` for AssemblyAI streaming TTS. The voice is set in `src/bot.py`:
 
 ```python
-TTS_VOICE = "37e65973-9d96-5aab-adcd-01bf56ab5af9"  # Kyla
-ASSISTANT_NAME = "Kyla"
+TTS_VOICE = "aai-montgomery"  # Montgomery
+ASSISTANT_NAME = "Montgomery"
 ...
 tts = AssemblyAITTSService(
     api_key=api_key,
@@ -38,11 +38,24 @@ curl -s "https://tts.us.assemblyai.com/v1/voices?scope=public&language=english&l
 
 `language` is one of `english`, `spanish`, `german`, `french`, `italian`, `portuguese`. Results come 100 at a time; while `has_more` is true, add `&cursor=<next_cursor>` for the next page. Offer the user two or three voices that fit, with their descriptions.
 
-Eleven featured voices speak all six languages; every other library voice speaks only the language it was recorded in:
+These twenty-three voices are the best starting points for a voice agent: conversational and natural, in this order:
 
-| Voice | `TTS_VOICE` |
-|---|---|
-| Alba, Anna, Charles, Eve, George, Jane, Jean, Mary, Michael, Paul, Vera | `aai-alba`, `aai-anna`, `aai-charles`, `aai-eve`, `aai-george`, `aai-jane`, `aai-jean`, `aai-mary`, `aai-michael`, `aai-paul`, `aai-vera` |
+| Voice | `TTS_VOICE` | Voice | `TTS_VOICE` |
+|---|---|---|---|
+| Montgomery | `aai-montgomery` | Hipolito | `aai-hipolito` |
+| Selena | `aai-selena` | Horst Peter | `aai-horstpeter` |
+| Wallace | `aai-wallace` | Hoyt | `aai-hoyt` |
+| Charlotte | `aai-charlotte` | Irwin | `aai-irwin` |
+| Arno | `aai-arno` | Jose Adrian | `aai-joseadrian` |
+| Antonio Luis | `aai-antonioluis` | Kendra | `aai-kendra` |
+| Arvid | `aai-arvid` | Lawanda | `aai-lawanda` |
+| Brayden | `aai-brayden` | Leonce | `aai-leonce` |
+| Darla | `aai-darla` | Malvina | `aai-malvina` |
+| Ernest | `aai-ernest` | Nancy | `aai-nancy` |
+| Gregorio | `aai-gregorio` | Peter | `aai-peter` |
+| Gunther | `aai-gunther` | | |
+
+Every voice recorded in one of the six languages speaks all six, but sounds best in its own. `assemblyai-tts-1` doesn't speak the voices recorded in other languages.
 
 ## Let the user hear them
 
@@ -51,11 +64,11 @@ One request turns a sentence into a WAV file. Use the agent's own greeting:
 ```console
 curl -sS --fail-with-body https://tts.us.assemblyai.com/v1/speech \
   -H "Authorization: $ASSEMBLYAI_API_KEY" -H "Content-Type: application/json" \
-  -d '{"text": "Hi, I'\''m Yasmin. How can I help?", "voice_id": "ddbf46ac-77a9-5784-bec3-6685db0f0b10", "container": "wav"}' \
+  -d '{"text": "Hi, I'\''m Montgomery. How can I help?", "voice_id": "aai-montgomery", "container": "wav"}' \
   -o voice.wav && afplay voice.wav
 ```
 
-`afplay` is macOS; on Linux use `aplay`; otherwise tell the user where the file is. For a featured voice in another language, add `"language": "spanish"` (a name, not a code).
+`afplay` is macOS; on Linux use `aplay`; otherwise tell the user where the file is. To hear a voice speak another language, add `"language": "spanish"` (a name, not a code).
 
 ## Set it
 
@@ -63,8 +76,8 @@ Set `TTS_VOICE` to the voice's `id` (prefer ids to slugs: slugs can change) and 
 
 ## A cloned voice
 
-Voices are cloned in the [AssemblyAI dashboard](https://www.assemblyai.com/dashboard), not in code. Set `TTS_VOICE` to the id the dashboard shows. A cloned voice speaks only the language it was recorded in (don't pass another `language`), and exists only in the region it was created in (see the [data-residency skill](../data-residency/SKILL.md)). See [Voice cloning](https://www.assemblyai.com/docs/tts/cloned-voices).
+Voices are cloned in the [AssemblyAI dashboard](https://www.assemblyai.com/dashboard), not in code. Set `TTS_VOICE` to the id the dashboard shows. A cloned voice sounds best in the language it was recorded in, and exists only in the region it was created in (see the [data-residency skill](../data-residency/SKILL.md)). See [Voice cloning](https://www.assemblyai.com/docs/tts/cloned-voices).
 
 ## If it fails
 
-The TTS checks the voice when it connects, and the error is in the bot's log: `3012 voice_not_found` for an unknown id, `3006` for a voice that doesn't speak the requested language (the message lists voices that do).
+The TTS checks the voice when it connects, and the error is in the bot's log: `3012 voice_not_found` for an unknown id or slug, `3006` for a language the model doesn't speak, and `3014` `voice_not_paired` for a voice the model isn't ready on.
