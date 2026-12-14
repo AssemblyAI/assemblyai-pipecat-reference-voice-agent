@@ -28,7 +28,7 @@ Every model setting is a building block with a skill in `skills/` that says when
 | Kiosk, drive-thru, in-car or smart speaker | `voice_focus="far-field"`; `VAD_THRESHOLD` 0.3; Silero `start_secs` 0.4 |
 | Quick-fire assistant (quizzes, menus, short commands) | `STT_MODE="min_latency"`; the fastest LLM |
 | Healthcare intake | `domain="medical-v1"`; key terms for staff and the practice; `STT_MODE="balanced"` or `"max_accuracy"`; a BAA |
-| Language tutor or bilingual line | `language_codes` for the languages; a featured voice; a reply-language rule in `INSTRUCTIONS` |
+| Language tutor or bilingual line | `language_codes` for the languages; a voice recorded in the main language; a reply-language rule in `INSTRUCTIONS` |
 
 Change one block at a time, run the tests, and have the user try it with `uv run src/bot.py`.
 
@@ -61,7 +61,7 @@ Change one block at a time, run the tests, and have the user try it with `uv run
 - Turn detection is AssemblyAI-STT-3.7-Realtime-Agent's own (`vad_force_turn_endpoint=False`): the STT tells the user aggregator when turns start and end. Tune it with `mode`, `min_turn_silence` and `max_turn_silence`.
 - The STT's `vad_threshold` and Silero's `confidence` are both `VAD_THRESHOLD`. Keep them equal.
 - In Pipecat 1.17, an `STTUpdateSettingsFrame` applies `language_codes` and `agent_context` live and reconnects the STT for every other setting. The `update_live` subclass in the turn-detection skill changes `min_turn_silence`, `max_turn_silence`, `keyterms_prompt` and `prompt` without reconnecting.
-- Use `AssemblyAITTSService` from `pipecat.services.assemblyai.tts`. Its `Settings` takes the model, voice and language. Only the eleven featured `aai-*` voices speak all six TTS languages.
+- Use `AssemblyAITTSService` from `pipecat.services.assemblyai.tts`. Its `Settings` takes the model, voice and language. Every voice speaks all six TTS languages, best in the one it was recorded in.
 - AssemblyAI docs: https://www.assemblyai.com/docs, with an index for agents at https://www.assemblyai.com/docs/llms.txt. AssemblyAI-STT-3.7-Realtime-Agent with Pipecat: https://www.assemblyai.com/docs/voice-agents/pipecat
 
 ## Pipecat documentation
