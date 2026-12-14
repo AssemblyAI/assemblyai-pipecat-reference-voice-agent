@@ -61,7 +61,7 @@ Change one block at a time, run the tests, and have the user try it with `uv run
 - Turn detection is AssemblyAI-STT-3.7-Realtime-Agent's own (`vad_force_turn_endpoint=False`): the STT tells the user aggregator when turns start and end. Tune it with `mode`, `min_turn_silence` and `max_turn_silence`.
 - The STT's `vad_threshold` and Silero's `confidence` are both `VAD_THRESHOLD`. Keep them equal.
 - In Pipecat 1.17, an `STTUpdateSettingsFrame` applies `language_codes` and `agent_context` live and reconnects the STT for every other setting. The `update_live` subclass in the turn-detection skill changes `min_turn_silence`, `max_turn_silence`, `keyterms_prompt` and `prompt` without reconnecting.
-- Use `AssemblyAITTSService` from `pipecat.services.assemblyai.tts`. Its `Settings` takes the model, voice and language. Every voice speaks all six TTS languages, best in the one it was recorded in.
+- Use `AssemblyAITTSService` from `pipecat.services.assemblyai.tts`. Its `Settings` takes the model, voice and language. `assemblyai-tts-1` speaks every voice recorded in its six languages in all six, best in the voice's own, and none of the voices recorded in other languages.
 - AssemblyAI docs: https://www.assemblyai.com/docs, with an index for agents at https://www.assemblyai.com/docs/llms.txt. AssemblyAI-STT-3.7-Realtime-Agent with Pipecat: https://www.assemblyai.com/docs/voice-agents/pipecat
 
 ## Pipecat documentation

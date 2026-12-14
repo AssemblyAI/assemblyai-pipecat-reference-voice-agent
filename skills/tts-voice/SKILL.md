@@ -55,7 +55,7 @@ These twenty-three voices are the best starting points for a voice agent: conver
 | Gregorio | `aai-gregorio` | Peter | `aai-peter` |
 | Gunther | `aai-gunther` | | |
 
-Every voice speaks all six languages, but sounds best in the one it was recorded in.
+Every voice recorded in one of the six languages speaks all six, but sounds best in its own. `assemblyai-tts-1` doesn't speak the voices recorded in other languages.
 
 ## Let the user hear them
 

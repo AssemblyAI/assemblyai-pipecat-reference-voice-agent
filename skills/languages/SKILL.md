@@ -43,7 +43,7 @@ tts = AssemblyAITTSService(
 )
 ```
 
-Any voice speaks all six, but sounds best in the one it was recorded in. The default voice, Montgomery, was recorded in English, so you can keep `TTS_VOICE`; for the best results, switch it to a voice recorded in the agent's language, such as `aai-antonioluis` for Spanish. To find voices recorded in a language, see the [tts-voice skill](../tts-voice/SKILL.md) (`&language=spanish`).
+Any voice recorded in one of the six speaks all six, but sounds best in its own. The agent's default voice, Montgomery, was recorded in English, so you can keep `TTS_VOICE`; for the best results, switch it to a voice recorded in the agent's language, such as `aai-antonioluis` for Spanish. To find voices recorded in a language, see the [tts-voice skill](../tts-voice/SKILL.md) (`&language=spanish`).
 
 Leave `language` out and the voice's own language is used; set it whenever the replies are in another language, since the TTS doesn't detect it.
 
