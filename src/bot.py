@@ -70,7 +70,7 @@ STT_KEYTERMS = [ASSISTANT_NAME]
 # --- LLM: skills/llm-model ---
 
 # Any model from https://llm-gateway.assemblyai.com/v1/models that supports tools
-LLM_MODEL = "gemma-4-31b"
+LLM_MODEL = "assemblyai-gemma-4-31b"
 LLM_GATEWAY_URL = "https://llm-gateway.assemblyai.com/v1"
 
 GREETING = f"Hi, I'm {ASSISTANT_NAME}. How can I help?"
